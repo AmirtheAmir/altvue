@@ -38,6 +38,20 @@ The browser manages flight state, timing, map animation, and audio playback. Sup
 - **Custom Route Geometry:** Sampled quadratic Bezier curves become GeoJSON line layers, with longitude wrapping for routes crossing the antimeridian. An animation loop interpolates plane position along the curve and uses projected coordinates to calculate its rotation.
 - **Audio Lifecycle Management:** A dedicated hook manages shuffled HTML audio playback, scheduled seatbelt cues, and reduced music volume during cues. Pausing saves pending cue and stop delays so playback can resume with the session.
 
+## Performance
+
+Lab measurements of the live demo with Lighthouse 12.8 on 23 December 2026, reported as the median of three runs per device. Mobile runs simulate a mid-range Android phone on a throttled 4G connection. Ratings follow Google's Web Vitals scale: Good, Needs Improvement, or Poor.
+
+| Metric | Mobile | Desktop | Good Threshold |
+| --- | --- | --- | --- |
+| Largest Contentful Paint (LCP) | 2.1 s (Good) | 1.3 s (Good) | ≤ 2.5 s |
+| Cumulative Layout Shift (CLS) | 0 (Good) | 0 (Good) | ≤ 0.1 |
+| First Contentful Paint (FCP) | 1.3 s (Good) | 1.0 s (Good) | ≤ 1.8 s |
+| Time to First Byte (TTFB) | 52 ms (Good) | 51 ms (Good) | ≤ 800 ms |
+| Total Blocking Time (TBT) | 892 ms (Poor) | 82 ms (Good) | ≤ 200 ms mobile, ≤ 150 ms desktop |
+
+Interaction to Next Paint (INP) requires real user input and cannot be measured in a lab test, so Total Blocking Time is shown as its lab proxy. Field data for all five Web Vitals, including INP, is collected from visitors through Vercel Speed Insights.
+
 ## Getting Started
 
 ### Clone Repository
