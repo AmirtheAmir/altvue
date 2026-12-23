@@ -1,6 +1,6 @@
 # Altvue
 
-Altvue is a focus timer that turns work sessions into virtual flights between airports. Built with Next.js, React, and MapLibre GL JS, it combines distance-based session durations, animated routes, a countdown, camera controls, and background audio loaded from Supabase.
+Altvue is a focus timer that turns work sessions into virtual flights between airports. Built with Next.js, React, TypeScript, and MapLibre GL JS, it combines distance-based session durations, animated routes, a countdown, camera controls, and background audio loaded from Supabase.
 
 [Live Demo](https://altvue.vercel.app)
 
@@ -8,7 +8,7 @@ Altvue is a focus timer that turns work sessions into virtual flights between ai
 
 Altvue gives focused work a visible start, route, and destination. Users choose departure and arrival airports, browse destinations by session duration, and start a flight whose movement across the map represents elapsed focus time.
 
-The browser manages flight state, timing, map animation, and audio playback. Supabase supplies city and airport metadata and audio tracks, while a collapsible control panel provides session controls and an instructions view alongside the map.
+The browser manages flight state, timing, map animation, and audio playback. Supabase supplies city and airport data and audio tracks, which load behind an animated loading screen, while a collapsible control panel provides session controls and an instructions view alongside the map.
 
 ## Key Features
 
@@ -18,6 +18,7 @@ The browser manages flight state, timing, map animation, and audio playback. Sup
 - **Session Controls:** View a countdown, route progress, departure time, and scheduled arrival time; pause, resume, or cancel a flight, with automatic reset on completion.
 - **Map Navigation:** Switch between a camera that follows the plane and manual map exploration, or return to the default map view before starting a session.
 - **Flight Audio:** Play shuffled background tracks with scheduled seatbelt cues, mute or unmute playback, and pause or resume audio with the session.
+- **Performance Monitoring:** Measure the Web Vitals LCP, CLS, INP, FCP, and TTFB, reporting each value and its rating to the browser console and collecting field data from visitors through Vercel Speed Insights.
 
 ## Tech Stack
 
@@ -25,8 +26,8 @@ The browser manages flight state, timing, map animation, and audio playback. Sup
 - **Styling & Animation:** Tailwind CSS, Lottie React
 - **Mapping:** MapLibre GL JS, OpenFreeMap
 - **Backend & Services:** Supabase Database, Supabase Storage
-- **Analytics:** Vercel Analytics
-- **Tooling:** npm, ESLint, PostCSS, SVGR, React Compiler
+- **Analytics & Monitoring:** Vercel Analytics, Vercel Speed Insights, Next.js Web Vitals
+- **Tooling:** npm, Turbopack, ESLint, PostCSS, SVGR, React Compiler
 
 ## Technical Highlights
 
