@@ -21,8 +21,6 @@ const setLayoutIfLayerExists = (
 ) => {
   if (map.getLayer(layerId)) {
     map.setLayoutProperty(layerId, property, value);
-  } else {
-    console.log(`Missing layout layer: ${layerId}`);
   }
 };
 

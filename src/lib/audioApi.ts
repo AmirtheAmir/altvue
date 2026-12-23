@@ -9,18 +9,12 @@ export const getAudioUrl = (path: string): string => {
   return data.publicUrl;
 };
 
-export const fetchAudioTracks = async (type?: string): Promise<AudioTrack[]> => {
-  let query = supabase
+export const fetchAudioTracks = async (): Promise<AudioTrack[]> => {
+  const { data, error } = await supabase
     .from("audio_tracks")
     .select("*")
     .eq("is_active", true)
     .order("created_at", { ascending: false });
-
-  if (type) {
-    query = query.eq("type", type);
-  }
-
-  const { data, error } = await query;
 
   if (error) {
     throw new Error(error.message);

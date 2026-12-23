@@ -18,7 +18,7 @@ export default function FlightControlButton({
       onClick={onClick}
       className="flex min-w-0 items-center justify-center gap-2 rounded-lg bg-dark-0 py-2.5 text-dark-100 transition-all duration-300 ease-in-out hover:cursor-pointer  hover:bg-dark-950"
     >
-      {Icon ? <Icon aria-hidden="true" className="" /> : null}
+      {Icon ? <Icon aria-hidden="true" /> : null}
       <span className="font-S-700">{label}</span>
     </button>
   );

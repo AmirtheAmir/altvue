@@ -6,7 +6,6 @@ interface FlightRouteProgressProps {
   toCode?: string;
   toLabel?: string;
   progress: number;
-  compact?: boolean;
 }
 
 export default function FlightRouteProgress({
@@ -15,13 +14,12 @@ export default function FlightRouteProgress({
   toCode,
   toLabel = "To",
   progress,
-  compact = false,
 }: FlightRouteProgressProps) {
   const clampedProgress = Math.min(Math.max(progress, 0), 1);
   const startLabel = fromCode || fromLabel;
   const endLabel = toCode || toLabel;
   const progressPercent = `${clampedProgress * 100}%`;
-  const planeGap = compact ? 12 : 12;
+  const planeGap = 12;
   const planePosition = `clamp(${planeGap}px, ${progressPercent}, calc(100% - ${planeGap}px))`;
 
   return (

@@ -17,7 +17,7 @@ export default function AirportCodeChip({
     <div
       className={`inline-flex self-start items-center gap-1 rounded-md ring-2 px-2 py-1 transition-colors duration-300 ${className}`}
     >
-      {Icon ? <Icon aria-hidden="true" className="" /> : null}
+      {Icon ? <Icon aria-hidden="true" /> : null}
       <span className="font-S-700">{code}</span>
     </div>
   );

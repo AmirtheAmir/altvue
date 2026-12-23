@@ -37,7 +37,7 @@ export default function AirportCodeMarker({
             : "rounded-md bg-dark-300 ring-1 ring-dark-400 text-dark-600"
       }`}
     >
-      {SelectedIcon ? <SelectedIcon aria-hidden="true" className="" /> : null}
+      {SelectedIcon ? <SelectedIcon aria-hidden="true" /> : null}
       {code}
     </div>
   );

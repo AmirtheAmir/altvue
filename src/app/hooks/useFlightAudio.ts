@@ -214,10 +214,6 @@ export const useFlightAudio = ({
 
   const playSeatbeltAudio = () => {
     if (!isPlayingRef.current || isPausedRef.current) {
-      console.warn("Seatbelt audio skipped: flight audio is not active", {
-        isPaused: isPausedRef.current,
-        isPlaying: isPlayingRef.current,
-      });
       return;
     }
 
@@ -226,15 +222,8 @@ export const useFlightAudio = ({
 
     if (!seatbeltTrack) {
       isDuckedRef.current = false;
-      console.warn("Seatbelt audio skipped: no Supabase seatbelt track found", {
-        seatbeltTrackCount: seatbeltTrackUrlsRef.current.length,
-      });
       return;
     }
-
-    console.info("Playing seatbelt audio from Supabase", {
-      url: seatbeltTrack,
-    });
 
     const seatbeltAudio = new Audio(seatbeltTrack);
 
@@ -250,10 +239,7 @@ export const useFlightAudio = ({
       applyAudioState();
     };
 
-    seatbeltAudio.onended = () => {
-      console.info("Seatbelt audio finished");
-      restoreMusicVolume();
-    };
+    seatbeltAudio.onended = restoreMusicVolume;
     seatbeltAudio.onerror = (event) => {
       console.error("Seatbelt audio failed to load or play", event);
       restoreMusicVolume();
@@ -275,11 +261,6 @@ export const useFlightAudio = ({
     musicQueueRef.current = getShuffledTracks(musicTrackUrlsRef.current);
 
     playNextMusicTrack();
-
-    console.info("Seatbelt audio scheduled", {
-      delayMs: SEATBELT_DELAY_MS,
-      seatbeltTrackCount: seatbeltTrackUrlsRef.current.length,
-    });
 
     scheduleTimeout(
       seatbeltTimeoutRef,
@@ -390,32 +371,14 @@ export const useFlightAudio = ({
           return;
         }
 
-        const trackUrls = tracks
-          .filter((track) => track.url)
-          .map((track) => ({
-            filePath: track.filePath ?? track.file_path,
-            file_path: track.file_path,
-            type: track.type,
-            url: track.url,
-          }));
+        const playableTracks = tracks.filter((track) => track.url);
 
-        seatbeltTrackUrlsRef.current = trackUrls
+        seatbeltTrackUrlsRef.current = playableTracks
           .filter(isSeatbeltTrack)
           .map((track) => track.url);
-        musicTrackUrlsRef.current = trackUrls
+        musicTrackUrlsRef.current = playableTracks
           .filter(isFlightMusicTrack)
           .map((track) => track.url);
-
-        console.info("Loaded Supabase audio tracks", {
-          musicTrackCount: musicTrackUrlsRef.current.length,
-          rawTracks: tracks.map((track) => ({
-            filePath: track.filePath ?? track.file_path,
-            type: track.type,
-          })),
-          seatbeltTrackCount: seatbeltTrackUrlsRef.current.length,
-          seatbeltTracks: trackUrls.filter(isSeatbeltTrack),
-          totalTrackCount: tracks.length,
-        });
 
         if (
           isPlayingRef.current &&

@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import "./globals.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { Analytics } from '@vercel/analytics/next';
+import WebVitals from "./components/WebVitals";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -33,6 +34,7 @@ export default function RootLayout({
       className={`${inter.variable} ${aero.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">
+        <WebVitals />
         {children}
         <Analytics />
       </body>

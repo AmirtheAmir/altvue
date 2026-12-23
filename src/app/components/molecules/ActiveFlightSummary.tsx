@@ -27,7 +27,6 @@ export default function ActiveFlightSummary({
           className="text-center font-S-700 text-dark-0"
         />
         <FlightRouteProgress
-          compact
           fromCode={fromAirport.code}
           progress={routeProgress}
           toCode={toAirport.code}
@@ -43,7 +42,7 @@ export default function ActiveFlightSummary({
         className="text-center font-S-700 text-dark-0"
       />
 
-      <div className="">
+      <div>
         <FlightRouteProgress progress={routeProgress} />
       </div>
 

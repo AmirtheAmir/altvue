@@ -50,11 +50,14 @@ export default function Home() {
     const loadCities = async () => {
       try {
         const nextCities = await fetchCities();
-        await minimumLoadingDelay;
 
+        // Hand cities to the map right away so its airport markers are built
+        // behind the loading screen, ready the moment it fades out.
         if (isMounted) {
           setCities(nextCities);
         }
+
+        await minimumLoadingDelay;
       } catch (error) {
         console.error("Failed to load cities", error);
 
