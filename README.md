@@ -21,7 +21,7 @@ The browser manages flight state, timing, map animation, and audio playback. Sup
 
 ## Tech Stack
 
-- **Core:** Next.js App Router, React, JavaScript
+- **Core:** Next.js App Router, React, TypeScript
 - **Styling & Animation:** Tailwind CSS, Lottie React
 - **Mapping:** MapLibre GL JS, OpenFreeMap
 - **Backend & Services:** Supabase Database, Supabase Storage
